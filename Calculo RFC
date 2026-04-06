@@ -1,0 +1,104 @@
+#include <iostream>
+#include <string>
+#include <cctype>
+using namespace std;
+
+class RFC {
+private:
+    string nombre;
+    string apellidoPaterno;
+    string apellidoMaterno;
+    string dia;
+    string mes;
+    string anio;
+
+public:
+    RFC(string nom, string ap, string am, string d, string m, string a) {
+        nombre        = nom;
+        apellidoPaterno = ap;
+        apellidoMaterno = am;
+        dia  = d;
+        mes  = m;
+        anio = a;
+    }
+
+    // Primera vocal interna del apellido paterno
+    char primeraVocalInterna(string s) {
+        for (int i = 1; i < s.size(); i++) {
+            char c = toupper(s[i]);
+            if (c=='A' || c=='E' || c=='I' || c=='O' || c=='U') {
+                return c;
+            }
+        }
+        return 'X';
+    }
+
+    string calcularRFC() {
+        string rfc = "";
+
+        // Posicion 1: Primera letra del apellido paterno
+        rfc += toupper(apellidoPaterno[0]);
+
+        // Posicion 2: Primera vocal interna del apellido paterno
+        rfc += primeraVocalInterna(apellidoPaterno);
+
+        // Posicion 3: Inicial del apellido materno
+        if (apellidoMaterno.empty()) {
+            rfc += 'X';
+        } else {
+            rfc += toupper(apellidoMaterno[0]);
+        }
+
+        // Posicion 4: Inicial del nombre
+        rfc += toupper(nombre[0]);
+
+        // Posiciones 5-6: Ultimos 2 digitos del anio
+        rfc += anio.substr(2, 2);
+
+        // Posiciones 7-8: Mes
+        rfc += mes;
+
+        // Posiciones 9-10: Dia
+        rfc += dia;
+
+        return rfc;
+    }
+
+    void mostrarRFC() {
+        cout << "\n--- RFC Generado ---" << endl;
+        cout << "Nombre: "           << nombre          << endl;
+        cout << "Apellido Paterno: " << apellidoPaterno << endl;
+        cout << "Apellido Materno: " << apellidoMaterno << endl;
+        cout << "Fecha: "            << dia << "/" << mes << "/" << anio << endl;
+        cout << "RFC: "              << calcularRFC()   << endl;
+    }
+};
+
+int main() {
+    string nombre, ap, am, dia, mes, anio;
+
+    cout << "=== Calculo de RFC ===" << endl;
+    cout << "Ingresa el nombre: ";
+    cin >> nombre;
+
+    cout << "Ingresa el apellido paterno: ";
+    cin >> ap;
+
+    cout << "Ingresa el apellido materno (si no tiene escribe X): ";
+    cin >> am;
+    if (am == "X" || am == "x") am = "";
+
+    cout << "Ingresa el dia de nacimiento (dd): ";
+    cin >> dia;
+
+    cout << "Ingresa el mes de nacimiento (mm): ";
+    cin >> mes;
+
+    cout << "Ingresa el anio de nacimiento (yyyy): ";
+    cin >> anio;
+
+    RFC persona(nombre, ap, am, dia, mes, anio);
+    persona.mostrarRFC();
+
+    return 0;
+}
